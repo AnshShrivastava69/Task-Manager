@@ -173,11 +173,17 @@ public class TaskService {
         long pendingTasks = taskRepository.countByStatus(TaskStatus.PENDING);
         long inProgressTasks = taskRepository.countByStatus(TaskStatus.IN_PROGRESS);
         long completedTasks = taskRepository.countByStatus(TaskStatus.COMPLETED);
+
+        double completionPercentage = totalTasks == 0
+                ? 0.0
+                : (completedTasks * 100) / totalTasks;
+
         return new TaskStatsDTO(
                 totalTasks,
                 pendingTasks,
                 inProgressTasks,
-                completedTasks
+                completedTasks,
+                completionPercentage
                 );
     }
 }

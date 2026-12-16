@@ -3,6 +3,7 @@ package com.Ansh.taskmanager.Service;
 import com.Ansh.taskmanager.Repository.TaskRepository;
 import com.Ansh.taskmanager.dto.TaskRequestDTO;
 import com.Ansh.taskmanager.dto.TaskResponseDTO;
+import com.Ansh.taskmanager.dto.TaskStatsDTO;
 import com.Ansh.taskmanager.model.Task;
 import com.Ansh.taskmanager.model.TaskPriority;
 import com.Ansh.taskmanager.model.TaskStatus;
@@ -165,5 +166,18 @@ public class TaskService {
 
     public void deleteTasks(List<Long> ids) {
         taskRepository.deleteAllById(ids);
+    }
+
+    public TaskStatsDTO getTaskStats() {
+        long totalTasks = taskRepository.count();
+        long pendingTasks = taskRepository.countByStatus(TaskStatus.PENDING);
+        long inProgressTasks = taskRepository.countByStatus(TaskStatus.IN_PROGRESS);
+        long completedTasks = taskRepository.countByStatus(TaskStatus.COMPLETED);
+        return new TaskStatsDTO(
+                totalTasks,
+                pendingTasks,
+                inProgressTasks,
+                completedTasks
+                );
     }
 }

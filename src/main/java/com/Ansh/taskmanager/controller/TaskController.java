@@ -7,6 +7,7 @@ import com.Ansh.taskmanager.Service.TaskService;
 import com.Ansh.taskmanager.dto.BulkDeleteRequestDTO;
 import com.Ansh.taskmanager.dto.TaskRequestDTO;
 import com.Ansh.taskmanager.dto.TaskResponseDTO;
+import com.Ansh.taskmanager.dto.TaskStatsDTO;
 import com.Ansh.taskmanager.model.Task;
 import com.Ansh.taskmanager.model.TaskPriority;
 import com.Ansh.taskmanager.model.TaskStatus;
@@ -116,5 +117,10 @@ public class TaskController {
         taskService.deleteTasks(request.getIds());
 
         return ResponseEntity.ok("Task deleted successfully");
+    }
+
+    @GetMapping("/tasks/stats")
+    public TaskStatsDTO getTaskStats() {
+        return taskService.getTaskStats();
     }
 }

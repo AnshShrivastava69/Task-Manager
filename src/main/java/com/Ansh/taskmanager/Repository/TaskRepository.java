@@ -29,4 +29,6 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
 
     void deleteAllById(Iterable<? extends Long> ids);
 
+    Long countByStatus(TaskStatus status);
+
 }

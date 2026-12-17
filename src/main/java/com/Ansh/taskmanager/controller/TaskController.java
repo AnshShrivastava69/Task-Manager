@@ -133,4 +133,9 @@ public class TaskController {
     public List<Task> getWeeklyDueTask() {
         return taskService.getWeeklyDueTask(LocalDate.now(), LocalDate.now().plusDays(7), TaskStatus.COMPLETED);
     }
+
+    @GetMapping("tasks/duetask/today")
+    public List<Task> getTodaysDueTask() {
+        return taskService.getTodaysDueTask(LocalDate.now(), TaskStatus.COMPLETED);
+    }
 }

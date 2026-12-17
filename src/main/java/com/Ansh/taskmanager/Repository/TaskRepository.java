@@ -36,4 +36,6 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     List<Task> findByDueDateGreaterThanAndDueDateLessThanAndStatusNot
             (LocalDate today, LocalDate nextWeek, TaskStatus completed);
 
+    List<Task> findByDueDateAndStatusNot(LocalDate today, TaskStatus completed);
+
 }

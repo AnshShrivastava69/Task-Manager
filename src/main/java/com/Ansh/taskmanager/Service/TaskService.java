@@ -197,4 +197,8 @@ public class TaskService {
         return taskRepository.findByDueDateGreaterThanAndDueDateLessThanAndStatusNot
                 (today, nextWeek, completed);
     }
+
+    public List<Task> getTodaysDueTask(LocalDate today, TaskStatus completed) {
+        return taskRepository.findByDueDateAndStatusNot(LocalDate.now(), TaskStatus.COMPLETED);
+    }
 }

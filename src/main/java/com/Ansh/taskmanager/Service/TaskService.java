@@ -186,4 +186,15 @@ public class TaskService {
                 completionPercentage
                 );
     }
+
+    public List<Task> getByDueTasks(LocalDate today, TaskStatus completed) {
+        return taskRepository.findByDueDateLessThanAndStatusNot(LocalDate.now()
+                , TaskStatus.COMPLETED);
+    }
+
+    public List<Task> getWeeklyDueTask
+            (LocalDate today, LocalDate nextWeek, TaskStatus completed) {
+        return taskRepository.findByDueDateGreaterThanAndDueDateLessThanAndStatusNot
+                (today, nextWeek, completed);
+    }
 }

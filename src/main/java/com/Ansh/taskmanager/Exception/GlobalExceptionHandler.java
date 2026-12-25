@@ -14,34 +14,42 @@ import java.util.Map;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public Map<String, String> handleValidationError(
+    public ResponseEntity<Map<String, Object>> handleValidationError(
             MethodArgumentNotValidException ex) {
-
-        Map<String, String> errors = new HashMap<>();
+        Map<String, String> fieldErrors = new HashMap<>();
 
         ex.getBindingResult().getFieldErrors().forEach(error -> {
-            errors.put(error.getField(), error.getDefaultMessage());
+            fieldErrors.put(error.getField(), error.getDefaultMessage());
         });
 
-        return errors;
+        Map<String, Object> response = new HashMap<>();
+        response.put("status", HttpStatus.BAD_REQUEST.value());
+        response.put("message", "Validation failed");
+        response.put("errors", fieldErrors);
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(response);
     }
 
     @ExceptionHandler(ResponseStatusException.class)
-    public Map<String, Object> handleResponseStatusException(ResponseStatusException ex) {
-        int statusCode = ex.getStatusCode().value();
-        String message = ex.getReason();
+    public ResponseEntity<Map<String, Object>> handleResponseStatusException(
+            ResponseStatusException ex) {
 
-        Map<String, Object> errors = new HashMap<>();
-        errors.put("message", message);
-        errors.put("status", statusCode);
+        Map<String, Object> response = new HashMap<>();
 
-        return errors;
+        response.put("status", ex.getStatusCode().value());
+        response.put("message", ex.getReason());
+
+        return ResponseEntity
+                .status(ex.getStatusCode())
+                .body(response);
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> handleGeneralException(Exception ex) {
         Map<String, Object> errors = new HashMap<>();
-        errors.put("message", "An unexpected error message occurred");
+        errors.put("message", "An unexpected error occurred");
         errors.put("status", HttpStatus.INTERNAL_SERVER_ERROR.value());
 
         return ResponseEntity

@@ -125,12 +125,12 @@ public class TaskController {
     }
 
     @GetMapping("/tasks/duetask")
-    public List<Task> getByDueTask() {
+    public List<TaskResponseDTO> getByDueTask() {
         return taskService.getByDueTasks(LocalDate.now(), TaskStatus.COMPLETED);
     }
 
     @GetMapping("/tasks/duetask/week")
-    public List<Task> getWeeklyDueTask() {
+    public List<TaskResponseDTO> getWeeklyDueTask() {
         return taskService.getWeeklyDueTask(LocalDate.now(), LocalDate.now().plusDays(7), TaskStatus.COMPLETED);
     }
 

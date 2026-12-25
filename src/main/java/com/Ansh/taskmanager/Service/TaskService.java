@@ -95,7 +95,7 @@ public class TaskService {
 
     public Page<TaskResponseDTO> getTaskPaginated(int page, int size, String direction) {
         Pageable pageable = PageRequest.of(page, size
-                , Sort.by(Sort.Direction.ASC, "dueDate"));
+                , Sort.by(Sort.Direction.fromString(direction), "dueDate"));
         return taskRepository.findAll(pageable).map(this::convertToDTO);
     }
 
@@ -176,7 +176,7 @@ public class TaskService {
 
         double completionPercentage = totalTasks == 0
                 ? 0.0
-                : (completedTasks * 100) / totalTasks;
+                : (completedTasks * 100.0) / totalTasks;
 
         return new TaskStatsDTO(
                 totalTasks,
@@ -187,15 +187,18 @@ public class TaskService {
                 );
     }
 
-    public List<Task> getByDueTasks(LocalDate today, TaskStatus completed) {
-        return taskRepository.findByDueDateLessThanAndStatusNot(LocalDate.now()
-                , TaskStatus.COMPLETED);
+    public List<TaskResponseDTO> getByDueTasks(LocalDate today, TaskStatus completed) {
+        return taskRepository.findByDueDateLessThanAndStatusNot(today, completed)
+                .stream()
+                .map(this::convertToDTO)
+                .toList();
     }
 
-    public List<Task> getWeeklyDueTask
+    public List<TaskResponseDTO> getWeeklyDueTask
             (LocalDate today, LocalDate nextWeek, TaskStatus completed) {
         return taskRepository.findByDueDateGreaterThanAndDueDateLessThanAndStatusNot
-                (today, nextWeek, completed);
+                (today, nextWeek, completed)
+                .stream().map(this::convertToDTO).toList();
     }
 
     public List<Task> getTodaysDueTask(LocalDate today, TaskStatus completed) {
